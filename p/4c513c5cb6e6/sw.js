@@ -1,4 +1,4 @@
-const CACHE_NAME = "voxel-command-pwa-v8";
+const CACHE_NAME = "voxel-command-pwa-v9";
 const ASSETS = [
   "./",
   "./index.html",
