@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="auto-theme">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#070a10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -16,65 +16,45 @@
   <style>
 
   :root {
-    --background: #0b0e14;
-    --card: #131822;
-    --card-border: #232b3a;
-    --border: #283244;
-    --foreground: #eef2f8;
-    --muted-foreground: #94a0b8;
-    --primary: #0ea5e9;
-    --primary-foreground: #041019;
-    --secondary: #1d2534;
+    --background: #070a10;
+    --card: rgba(12, 17, 27, 0.86);
+    --card-solid: #0d131d;
+    --card-border: rgba(148, 163, 184, 0.16);
+    --border: rgba(148, 163, 184, 0.24);
+    --foreground: #f1f5f9;
+    --muted-foreground: #94a3b8;
+    --primary: #06b6d4;
+    --primary-foreground: #031117;
+    --secondary: rgba(24, 33, 49, 0.86);
     --secondary-foreground: #e2e8f0;
     --link: #38bdf8;
     --success: #34d399;
     --warning: #fbbf24;
     --error: #fb7185;
   }
-  @media (prefers-color-scheme: light) {
-    :root.auto-theme {
-      --background: #f4f6fa;
-      --card: #ffffff;
-      --card-border: #e2e8f0;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #0284c7;
-      --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #0f172a;
-      --link: #0284c7;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #e11d48;
-    }
-  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-  input, select { user-select: text; -webkit-user-select: text; }
+  input, select, textarea { user-select: text; -webkit-user-select: text; }
   html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
     background: var(--background);
     color: var(--foreground);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    font-size: 13.5px;
     -webkit-font-smoothing: antialiased;
-  }
-  body {
-    padding-top: max(0.5rem, env(safe-area-inset-top));
-    padding-right: max(0.5rem, env(safe-area-inset-right));
-    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    padding-left: max(0.5rem, env(safe-area-inset-left));
   }
   button { font: inherit; color: inherit; border: none; cursor: pointer; background: none; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .app-shell { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.5rem; }
-  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: start; }
-  @media (min-width: 768px) {
-    .main-grid { grid-template-columns: minmax(0, 1fr) 340px; }
-    .command-deck.hidden { display: block !important; }
-    .mobile-only { display: none !important; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
-  .card { background: var(--card); border: 1px solid var(--border); }
   .bg-bg { background-color: var(--background); }
   .bg-sec { background-color: var(--secondary); }
   .text-fg { color: var(--foreground); }
@@ -142,42 +122,143 @@
   .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .overflow-x-auto { overflow-x: auto; }
   .hidden { display: none !important; }
-  .shadow-lg { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); }
+  .shadow-lg { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55); }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  /* Explicit Safari/WebKit-safe aspect-ratio & absolute canvas sizing */
+  /* Full-bleed 3D WebGL2 Viewport */
   #viewportWrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    min-height: 280px;
-    background: #0b111c;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    background: #070a10;
     overflow: hidden;
-  }
-  @supports not (aspect-ratio: 16 / 10) {
-    #viewportWrap { height: 340px; }
   }
   #glCanvas {
     position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
+    inset: 0 !important;
     width: 100% !important;
     height: 100% !important;
     display: block !important;
     touch-action: none;
   }
 
+  /* Top Floating Aerospace HUD Stack */
+  .top-hud-stack {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 26;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .top-hud {
+    width: 100%;
+    pointer-events: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(8, 12, 20, 0.74);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  }
+  .hud-group { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .hud-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .hud-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+  .hud-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: rgba(15, 23, 36, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    white-space: nowrap;
+  }
+  .hud-stat-lbl { color: var(--muted-foreground); font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .hud-power-wrap { display: flex; flex-direction: column; gap: 2px; }
+  .hud-pbar { width: 58px; height: 3px; border-radius: 9999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+  .hud-pbar-fill { height: 100%; border-radius: 9999px; transition: width 0.2s ease, background-color 0.2s ease; }
+  .hud-pbar-fill.fill-err { background: var(--error); }
+  .hud-stage-btn {
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--link);
+    font-weight: 600;
+    font-size: 11px;
+    transition: background 0.15s ease;
+  }
+  .hud-stage-btn:hover { background: rgba(6, 182, 212, 0.28); }
+  .hud-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 33, 49, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: var(--foreground);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .hud-icon-btn:hover { border-color: var(--link); color: var(--link); }
+  .deck-toggle-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(6, 182, 212, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #e0f2fe;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .deck-toggle-btn:hover { background: rgba(6, 182, 212, 0.34); }
+  .notify-dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #fbbf24;
+    border: 2px solid #070a10;
+    box-shadow: 0 0 8px #fbbf24;
+  }
+  @media (min-width: 721px) {
+    .hud-actions { margin-left: 0; }
+  }
+  @media (max-width: 720px) {
+    .hud-hide-sm { display: none !important; }
+    .top-hud { padding: 5px 8px; gap: 5px; }
+    .hud-metrics { order: 3; width: 100%; justify-content: space-between; gap: 4px; }
+    .hud-stat { padding: 3px 6px; font-size: 11px; }
+  }
+
   .badge-pill {
     padding: 0.15rem 0.5rem;
     border-radius: 0.375rem;
-    background: var(--secondary);
+    background: rgba(24, 33, 49, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     color: var(--secondary-foreground);
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .status-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; flex-shrink: 0; }
   .dot-solo { background: #94a3b8; }
@@ -185,95 +266,303 @@
   .dot-online { background: var(--success); box-shadow: 0 0 8px var(--success); }
 
   .diag-box {
-    position: absolute; left: 0.75rem; right: 0.75rem; top: 3rem; z-index: 25;
-    padding: 0.625rem; border-radius: 0.5rem; background: var(--card);
+    position: fixed; left: 14px; right: 14px; top: 68px; z-index: 45;
+    padding: 0.65rem; border-radius: 0.65rem; background: rgba(13, 19, 29, 0.95);
     border: 1px solid var(--error); color: var(--error); font-family: ui-monospace, monospace;
     font-size: 11px; white-space: pre-wrap;
   }
   .toast-box {
-    position: absolute; left: 50%; top: 2.85rem; transform: translateX(-50%); z-index: 20;
-    max-width: 90%; padding: 0.35rem 0.7rem; border-radius: 0.5rem;
-    background: rgba(19, 24, 34, 0.92); border: 1px solid var(--warning);
-    color: #fef3c7; font-size: 11px; font-weight: 500; text-align: center; pointer-events: none;
+    position: fixed; left: 50%; top: max(60px, calc(env(safe-area-inset-top) + 54px));
+    transform: translateX(-50%); z-index: 30; max-width: min(440px, 90vw);
+    padding: 6px 12px; border-radius: 8px;
+    background: rgba(11, 16, 26, 0.9); border: 1px solid rgba(251, 191, 36, 0.6);
+    color: #fef3c7; font-size: 11.5px; font-weight: 500; text-align: center;
+    pointer-events: none; backdrop-filter: blur(8px);
   }
 
-  .vp-top-left {
-    position: absolute; top: 0.5rem; left: 0.5rem; right: 5.5rem; z-index: 10;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; pointer-events: none;
+  /* Gentle Tutorial Mission Tracker (flows cleanly under .top-hud) */
+  .tut-banner {
+    width: min(336px, 100%);
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(9, 14, 24, 0.84);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
   }
-  .vp-top-right { position: absolute; top: 0.5rem; right: 0.5rem; z-index: 10; pointer-events: none; }
-  .vp-pill {
-    pointer-events: auto;
-    padding: 0.28rem 0.55rem; border-radius: 0.5rem;
-    background: rgba(19, 24, 34, 0.80); border: 1px solid rgba(148, 163, 184, 0.25);
-    color: #eef2f8; font-size: 11px; font-weight: 500; backdrop-filter: blur(6px);
+  .tut-banner button { pointer-events: auto; }
+  .tut-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .tut-step-pill {
+    font-family: ui-monospace, monospace; font-size: 10px; font-weight: 700;
+    color: #38bdf8; background: rgba(6, 182, 212, 0.16);
+    padding: 2px 6px; border-radius: 5px; letter-spacing: 0.05em;
   }
-  .vp-aim { max-width: 190px; pointer-events: none; color: #cbd5e1; }
+  .tut-skip-btn {
+    font-size: 10.5px; color: var(--muted-foreground); padding: 2px 7px; border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.25); background: rgba(15, 23, 42, 0.6);
+  }
+  .tut-skip-btn:hover { color: var(--foreground); border-color: rgba(148, 163, 184, 0.5); }
+  .tut-title { font-size: 13px; font-weight: 700; color: #f8fafc; margin-bottom: 2px; }
+  .tut-desc { font-size: 11.5px; color: #cbd5e1; line-height: 1.38; margin-bottom: 6px; }
+  .tut-live { font-family: ui-monospace, monospace; font-size: 10.5px; color: #fbbf24; margin-bottom: 6px; }
+  .tut-prog-track { width: 100%; height: 4px; border-radius: 9999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+  .tut-prog-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #06b6d4, #34d399); transition: width 0.25s ease; }
 
+  /* Contextual Crosshair & Target Readout */
   .crosshair {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    pointer-events: none; z-index: 8;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .crosshair-reticle {
+    width: 24px;
+    height: 24px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease;
   }
   .crosshair-ring {
-    width: 18px; height: 18px; border-radius: 9999px;
-    border: 1.5px solid rgba(56, 189, 248, 0.85);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 6px rgba(14, 165, 233, 0.35);
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(226, 232, 240, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.12s ease, box-shadow 0.12s ease, border-radius 0.12s ease, transform 0.12s ease;
   }
-  .crosshair-dot { width: 4px; height: 4px; border-radius: 9999px; background: #fbbf24; }
+  .crosshair-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #f8fafc;
+    transition: background-color 0.12s ease;
+  }
+  .crosshair.ret-mine .crosshair-ring {
+    border-color: #34d399;
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+    transform: scale(1.1);
+  }
+  .crosshair.ret-mine .crosshair-dot { background: #34d399; }
+  .crosshair.ret-block .crosshair-ring {
+    border-radius: 4px;
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+  }
+  .crosshair.ret-block .crosshair-dot { background: #38bdf8; }
 
+  .aim-readout {
+    position: fixed;
+    left: 50%;
+    top: calc(50% + 20px);
+    transform: translateX(-50%);
+    z-index: 12;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .aim-pill {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(7, 10, 16, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #f8fafc;
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+  }
+  .aim-hint {
+    padding: 2px 8px;
+    border-radius: 5px;
+    background: rgba(7, 10, 16, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 10.5px;
+    color: #e2e8f0;
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+
+  /* Touch & Quick Action Controls (Docked cleanly above Hotbar Belt) */
   .vp-controls {
-    position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; z-index: 10;
-    display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none;
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(124px, calc(env(safe-area-inset-bottom) + 120px));
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
   }
   .joy-zone {
-    width: 88px; height: 88px; border-radius: 9999px;
-    background: rgba(19, 24, 34, 0.62); border: 2px solid rgba(148, 163, 184, 0.35);
-    position: relative; display: flex; align-items: center; justify-content: center;
-    pointer-events: auto; touch-action: none; backdrop-filter: blur(4px);
+    width: 90px;
+    height: 90px;
+    border-radius: 9999px;
+    background: rgba(9, 13, 21, 0.62);
+    border: 1.5px solid rgba(148, 163, 184, 0.34);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: none;
+    backdrop-filter: blur(6px);
   }
   .joy-knob {
-    width: 36px; height: 36px; border-radius: 9999px;
-    background: var(--primary); opacity: 0.92; box-shadow: 0 2px 10px rgba(14, 165, 233, 0.5);
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #67e8f9, #0891b2);
+    box-shadow: 0 3px 12px rgba(6, 182, 212, 0.55);
   }
-  .vp-btn-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; pointer-events: auto; }
-  .vp-btn-row { display: flex; align-items: center; gap: 0.35rem; }
+  .vp-btn-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: auto; }
+  .vp-btn-row { display: flex; align-items: center; gap: 6px; }
+  .cargo-float-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(9, 13, 21, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #e2e8f0;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+  }
   .act-btn {
-    border-radius: 0.75rem; font-weight: 600; font-size: 11px; color: #f8fafc;
-    background: rgba(19, 24, 34, 0.80); border: 1px solid rgba(148, 163, 184, 0.35);
-    touch-action: none; backdrop-filter: blur(6px); transition: transform 0.08s ease;
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 11px;
+    color: #f1f5f9;
+    background: rgba(12, 18, 29, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    touch-action: none;
+    backdrop-filter: blur(8px);
+    transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
   }
   .act-btn:active { transform: scale(0.94); }
-  .act-sm { padding: 0.45rem 0.55rem; min-height: 36px; }
-  .act-jet { padding: 0.65rem 0.85rem; min-height: 44px; background: rgba(30, 41, 59, 0.88); }
+  .act-sm { padding: 6px 9px; min-height: 34px; }
+  .act-jet { padding: 9px 12px; min-height: 42px; background: rgba(24, 33, 49, 0.85); }
   .act-mine {
-    padding: 0.68rem 1.05rem; min-height: 44px; font-weight: 700;
-    background: rgba(14, 165, 233, 0.92); color: #041019; border-color: rgba(56, 189, 248, 0.9);
+    padding: 9px 15px;
+    min-height: 42px;
+    font-weight: 700;
+    background: rgba(6, 182, 212, 0.88);
+    color: #031117;
+    border-color: rgba(103, 232, 249, 0.85);
+  }
+  .act-mine.act-ready {
+    background: #10b981;
+    border-color: #6ee7b7;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+  }
+  .act-btn.act-dump-ready {
+    border-color: #fbbf24;
+    background: rgba(245, 158, 11, 0.25);
+    color: #fef3c7;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
   }
 
+  /* Bottom Docked Hotbar Belt */
+  .hotbar-dock {
+    position: fixed;
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 22;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 7px 10px;
+    border-radius: 13px;
+    background: rgba(8, 12, 20, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+  }
   .hb-cat {
-    padding: 0.2rem 0.48rem; border-radius: 0.4rem; font-weight: 500; white-space: nowrap;
-    background: var(--secondary); color: var(--secondary-foreground);
+    padding: 2px 7px; border-radius: 5px; font-weight: 600; white-space: nowrap;
+    background: rgba(24, 33, 49, 0.8); color: var(--muted-foreground);
+    border: 1px solid rgba(148, 163, 184, 0.15); font-size: 10.5px;
   }
-  .hb-cat.active { background: var(--primary); color: var(--primary-foreground); font-weight: 600; }
+  .hb-cat.active { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
 
-  .hotbar-strip { display: flex; align-items: stretch; gap: 0.35rem; overflow-x: auto; padding-bottom: 0.15rem; }
+  .hotbar-strip { display: flex; align-items: stretch; gap: 5px; overflow-x: auto; padding-top: 5px; }
   .hb-item {
-    flex-shrink: 0; min-width: 72px; padding: 0.38rem 0.5rem; border-radius: 0.55rem;
-    background: var(--secondary); border: 1px solid var(--border);
-    display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
-    font-size: 11px; text-align: left; transition: transform 0.08s ease;
+    flex-shrink: 0; min-width: 72px; max-width: 86px; padding: 5px 7px; border-radius: 8px;
+    background: rgba(20, 28, 42, 0.84); border: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    font-size: 11px; text-align: left; transition: transform 0.08s ease, border-color 0.12s ease;
   }
   .hb-item:active { transform: scale(0.96); }
-  .hb-item.active-tool { border: 2px solid var(--link); background: rgba(14, 165, 233, 0.16); }
-  .hb-item.active-block { border: 2px solid var(--success); background: rgba(52, 211, 153, 0.15); }
-  .hb-item.locked { opacity: 0.52; }
-  .hb-tag { font-size: 9.5px; font-family: ui-monospace, monospace; opacity: 0.8; }
+  .hb-item.active-tool { border: 1.5px solid #38bdf8; background: rgba(6, 182, 212, 0.22); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
+  .hb-item.active-block { border: 1.5px solid #fbbf24; background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35); }
+  .hb-item.locked { opacity: 0.48; }
+  .hb-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .hb-ico { display: inline-flex; color: #cbd5e1; }
+  .hb-item.active-tool .hb-ico { color: #38bdf8; }
+  .hb-item.active-block .hb-ico { color: #fbbf24; }
+  .hb-tag { font-size: 9.5px; font-family: ui-monospace, monospace; color: var(--muted-foreground); display: inline-flex; align-items: center; }
+  .hb-name { font-size: 10.5px; font-weight: 600; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .deck-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; }
+  /* Slide-Over Command Deck */
+  .deck-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 38;
+    background: rgba(4, 7, 12, 0.56);
+    backdrop-filter: blur(3px);
+  }
+  .command-deck {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 40;
+    width: min(410px, calc(100vw - 16px));
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 12px;
+    background: rgba(11, 16, 26, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: -12px 0 42px rgba(0, 0, 0, 0.68);
+  }
+  .deck-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--card-border);
+  }
+  .deck-hdr-actions { display: flex; align-items: center; gap: 5px; }
+  .deck-mini-btn {
+    padding: 4px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 600;
+    background: var(--secondary); border: 1px solid var(--border); color: var(--secondary-foreground);
+  }
+  .deck-mini-btn:hover { border-color: var(--link); color: var(--link); }
+
+  .deck-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .deck-tab {
-    padding: 0.42rem 0.25rem; border-radius: 0.5rem; font-size: 11px; font-weight: 600;
+    padding: 7px 4px; border-radius: 7px; font-size: 11px; font-weight: 600;
     background: var(--secondary); color: var(--secondary-foreground); text-align: center;
   }
   .deck-tab.active { background: var(--primary); color: var(--primary-foreground); }
@@ -302,31 +591,67 @@
   .btn-pri { background: var(--primary); color: var(--primary-foreground); border-radius: 0.55rem; }
   .btn-sec { background: var(--secondary); color: var(--secondary-foreground); border-radius: 0.55rem; border: 1px solid var(--border); }
   .btn-prestige {
-    background: linear-gradient(135deg, #f59e0b, #ec4899); color: #ffffff;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0e14; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
   }
   .input-box {
-    padding: 0.38rem 0.5rem; border-radius: 0.45rem; background: var(--secondary);
+    padding: 0.38rem 0.5rem; border-radius: 0.45rem; background: rgba(15, 23, 36, 0.9);
     border: 1px solid var(--border); color: var(--foreground); font-size: 12px;
   }
 
   .scroll-list { max-height: 360px; overflow-y: auto; padding-right: 2px; }
   .scroll-list-sm { max-height: 220px; overflow-y: auto; padding-right: 2px; }
   .item-card {
-    padding: 0.45rem 0.55rem; border-radius: 0.55rem; background: var(--background);
+    padding: 0.45rem 0.55rem; border-radius: 0.55rem; background: rgba(15, 23, 36, 0.72);
     border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem;
   }
   .item-card.unlocked { border-color: rgba(52, 211, 153, 0.5); }
   .cargo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; max-height: 165px; overflow-y: auto; }
   .cargo-chip {
-    padding: 0.3rem 0.45rem; border-radius: 0.45rem; background: var(--background);
+    padding: 0.3rem 0.45rem; border-radius: 0.45rem; background: rgba(15, 23, 36, 0.72);
     border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;
     font-size: 11px; gap: 0.25rem;
   }
   .swatch { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; display: inline-block; }
   .coop-status {
-    padding: 0.4rem 0.55rem; border-radius: 0.5rem; background: var(--background);
+    padding: 0.4rem 0.55rem; border-radius: 0.5rem; background: rgba(15, 23, 36, 0.72);
     border: 1px solid var(--border); word-break: break-word;
+  }
+
+  /* Welcome & Quick Field Manual Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 48;
+    background: rgba(5, 8, 14, 0.74);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-card {
+    width: min(440px, 100%);
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 18px;
+    background: rgba(11, 16, 26, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+  }
+  .modal-step-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 9px;
+    background: rgba(20, 28, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .modal-num {
+    width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+    background: rgba(6, 182, 212, 0.22); color: #38bdf8;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+  }
+  .kbd {
+    display: inline-block; padding: 1px 5px; border-radius: 4px;
+    background: rgba(24, 33, 49, 0.95); border: 1px solid rgba(148, 163, 184, 0.3);
+    font-family: ui-monospace, monospace; font-size: 10.5px; color: #e2e8f0;
   }
 
   </style>
@@ -335,10 +660,10 @@
 
   
   <!-- Optional Semi-Private PWA Client Passcode Gate -->
-  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-bg flex items-center justify-center p-4">
-    <div class="card rounded-2xl p-5 w-full max-w-xs space-y-3 text-center shadow-lg">
-      <div class="text-sm font-semibold">🔒 VoxelCommand Private Deck</div>
-      <div id="pinPromptText" class="text-xs text-muted">Enter your saved 4–8 digit passcode to unlock</div>
+  <div id="pinModal" class="hidden modal-backdrop z-50">
+    <div class="modal-card max-w-xs space-y-3 text-center">
+      <div class="text-sm font-semibold">VoxelCommand Private Access</div>
+      <div id="pinPromptText" class="text-xs text-muted">Enter your saved 4-8 digit passcode to unlock</div>
       <input id="pinInput" type="password" inputmode="numeric" maxlength="12" placeholder="••••"
         class="input-box w-full text-center font-mono text-base tracking-widest" />
       <div class="flex gap-2 justify-center pt-1">
@@ -348,256 +673,381 @@
     </div>
   </div>
 
-  <div class="app-shell">
-    <!-- Top Compact Status HUD -->
-    <header class="card rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="wasmBadge" class="badge-pill font-mono font-semibold">BOOTING WASM…</span>
-        <span id="coopHeaderDot" class="status-dot dot-solo" title="Solo Local Mode"></span>
-        <span id="coopHeaderText" class="text-muted truncate">Solo Megapit</span>
-      </div>
+  <!-- Full-Bleed 100dvh WebGL2 Viewport -->
+  <div id="viewportWrap">
+    <canvas id="glCanvas"></canvas>
 
-      <div class="flex flex-wrap items-center gap-2.5 font-mono tabular-nums">
-        <span>💰 <strong id="hudCredits" class="text-fg">0</strong> <span id="hudCps" class="text-success text-11">+0/s</span></span>
-        <span>⚡ <strong id="hudPower" class="text-fg">0/0W</strong></span>
-        <span>⛏️ <strong id="hudPit" class="text-link">0.0%</strong></span>
-        <span id="hudStage" class="px-2 py-0.5 rounded bg-sec text-fg">Stage 1/6</span>
-        <span id="hudFps" class="text-muted">-- FPS</span>
-      </div>
-    </header>
-
-    <!-- Main Adaptive Grid: Portrait Single-Column on Folded Duo, Side-by-Side Dual-Screen on Unfolded Duo -->
-    <div class="main-grid">
-
-      <!-- Left Screen: 1st-Person GPU-Raymarched Viewport + Touch Controls + Hotbar -->
-      <div class="space-y-2 min-w-0">
-        <div id="viewportWrap">
-          <canvas id="glCanvas"></canvas>
-
-          <div id="glDiag" class="hidden diag-box"></div>
-          <div id="toastBanner" class="hidden toast-box"></div>
-
-          <!-- Top-Left Viewport Quick Pills -->
-          <div class="vp-top-left">
-            <button id="btnQuality" class="vp-pill font-mono">⚡ Fast</button>
-            <button id="btnMobileDeckToggle" class="vp-pill mobile-only">🎛️ Deck ▾</button>
-            <span id="aimPill" class="vp-pill vp-aim truncate">Aim: --</span>
-          </div>
-
-          <!-- Top-Right Backpack Quick Counter -->
-          <div class="vp-top-right">
-            <span id="vpCargoPill" class="vp-pill font-mono">🎒 0/120</span>
-          </div>
-
-          <!-- 1st-Person Center Crosshair -->
-          <div id="crosshair" class="crosshair">
-            <div class="crosshair-ring">
-              <div class="crosshair-dot"></div>
-            </div>
-          </div>
-
-          <!-- Pure 1st-Person iPhone Duo Touch Overlay -->
-          <div class="vp-controls">
-            <!-- Left Virtual Thumbstick -->
-            <div id="joyZone" class="joy-zone">
-              <div id="joyKnob" class="joy-knob"></div>
-            </div>
-
-            <!-- Right Tactile Industrial & Mining Cluster -->
-            <div class="vp-btn-stack">
-              <div class="vp-btn-row">
-                <button id="btnPlace" class="act-btn act-sm" title="Place Selected Block (Right-Click / B)">🧱 <span>PLACE</span></button>
-                <button id="btnRemove" class="act-btn act-sm" title="Remove Aimed Block (X)">🧹 <span>DEL</span></button>
-                <button id="btnDump" class="act-btn act-sm" title="Deposit Backpack to TradePod/Hopper/Elevator (F)">📦 <span>DUMP</span></button>
-              </div>
-              <div class="vp-btn-row">
-                <button id="btnJetpack" class="act-btn act-jet" title="Hold Jetpack / Jump (Space)">🚀 JET</button>
-                <button id="btnMine" class="act-btn act-mine" title="Hold Mine / Fire Active Tool (Left-Click)">⛏️ MINE</button>
-              </div>
-            </div>
-          </div>
+    <!-- Top Floating Aerospace HUD Stack (HUD Bar + Stacked Tutorial Card) -->
+    <div class="top-hud-stack">
+      <header class="top-hud">
+        <div class="hud-group">
+          <span id="wasmBadge" class="badge-pill font-mono font-semibold">BOOTING…</span>
+          <span class="hud-stat hud-hide-sm">
+            <span id="coopHeaderDot" class="status-dot dot-solo" title="Solo Local Mode"></span>
+            <span id="coopHeaderText" class="text-muted truncate">Solo</span>
+          </span>
+          <span id="hudFps" class="hud-stat hud-hide-sm font-mono text-muted">-- FPS</span>
         </div>
 
-        <!-- Bottom Horizontally Scrollable Tool & Tekkit Block Hotbar -->
-        <div class="card rounded-xl p-2 space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs px-0.5">
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
-              <span class="truncate">Tool: <strong id="activeToolLabel" class="text-link">Hand Pickaxe</strong></span>
-              <span class="text-muted">•</span>
-              <span class="truncate">Block: <strong id="activeBlockLabel" class="text-success">Glass Item Pipe</strong></span>
+        <div class="hud-metrics">
+          <span class="hud-stat" title="Trade Credits">
+            <span class="hud-stat-lbl">Cr</span>
+            <strong id="hudCredits" class="text-fg">0</strong>
+            <span id="hudCps" class="text-success">+0/s</span>
+          </span>
+          <span class="hud-stat" title="Power Grid Supply &amp; Efficiency">
+            <span class="hud-stat-lbl">Pwr</span>
+            <div class="hud-power-wrap">
+              <strong id="hudPower" class="text-fg">0/0W</strong>
+              <div class="hud-pbar"><div id="hudPowerBar" class="hud-pbar-fill fill-ok" style="width:100%"></div></div>
             </div>
-            <div id="hotbarFilters" class="flex items-center gap-1 text-11">
-              <button data-cat="all" class="hb-cat active">All</button>
-              <button data-cat="tools" class="hb-cat">⛏️ Tools</button>
-              <button data-cat="pipes" class="hb-cat">🔗 Pipes</button>
-              <button data-cat="power" class="hb-cat">⚡ Power</button>
-              <button data-cat="machines" class="hb-cat">🏭 Machines</button>
-            </div>
-          </div>
-          <div id="hotbarStrip" class="hotbar-strip no-scrollbar"></div>
+          </span>
+          <span class="hud-stat" title="Megapit Excavated">
+            <span class="hud-stat-lbl">Pit</span>
+            <strong id="hudPit" class="text-link">0.0%</strong>
+          </span>
+          <button id="hudStage" class="hud-stage-btn" title="Open Space Elevator Progress">STAGE 1/6</button>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btnHelp" class="hud-icon-btn" title="Field Manual &amp; Controls (H)">?</button>
+          <button id="btnMobileDeckToggle" class="deck-toggle-btn" title="Toggle Command Deck (Tab)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>DECK</span>
+            <span id="deckNotifyDot" class="notify-dot hidden"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating Gentle 6-Step Tutorial Mission Card -->
+      <div id="tutBanner" class="hidden tut-banner">
+        <div class="tut-head">
+          <span id="tutStepNum" class="tut-step-pill">STEP 1 / 6</span>
+          <button id="btnTutDismiss" class="tut-skip-btn">Skip Tour</button>
+        </div>
+        <div id="tutTitle" class="tut-title">Orient &amp; Approach the Megapit</div>
+        <div id="tutDesc" class="tut-desc">Drag the viewport to look around, then move toward the pit edge.</div>
+        <div id="tutLiveHint" class="tut-live">Drag viewport to look around</div>
+        <div class="tut-prog-track"><div id="tutProgFill" class="tut-prog-fill" style="width:17%"></div></div>
+      </div>
+    </div>
+
+    <div id="glDiag" class="hidden diag-box"></div>
+    <div id="toastBanner" class="hidden toast-box"></div>
+
+    <!-- Contextual Center Crosshair & Aim Target Readout -->
+    <div id="crosshair" class="crosshair ret-idle">
+      <div class="crosshair-reticle">
+        <div class="crosshair-ring">
+          <div class="crosshair-dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="aim-readout">
+      <span id="aimPill" class="aim-pill">SKY</span>
+      <span id="aimHint" class="aim-hint">Aim at pit strata or Rim</span>
+    </div>
+
+    <!-- Ergonomic Touch & Quick Action Overlay (above Hotbar Dock) -->
+    <div class="vp-controls">
+      <div id="joyZone" class="joy-zone">
+        <div id="joyKnob" class="joy-knob"></div>
+      </div>
+
+      <div class="vp-btn-stack">
+        <span class="cargo-float-pill" title="Miner Backpack Ore Capacity">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9zm4-4a4 4 0 0 1 8 0v4H8V5z"/></svg>
+          <span id="vpCargoPill">0/120</span>
+        </span>
+        <div class="vp-btn-row">
+          <button id="btnPlace" class="act-btn act-sm" title="Place Selected Block (Right-Click / B)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>PLACE</span>
+          </button>
+          <button id="btnRemove" class="act-btn act-sm" title="Dismantle Aimed Block (X)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+            <span>DEL</span>
+          </button>
+          <button id="btnDump" class="act-btn act-sm" title="Deposit Backpack to Hopper/TradePod (F)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m-4-4l4 4 4-4M4 19h16"/></svg>
+            <span>DUMP</span>
+          </button>
+        </div>
+        <div class="vp-btn-row">
+          <button id="btnJetpack" class="act-btn act-jet" title="Hold Jetpack / Jump (Space)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l4 7h-8l4-7zm-3 10h6v6l-3-2-3 2v-6z"/></svg>
+            <span>JET</span>
+          </button>
+          <button id="btnMine" class="act-btn act-mine" title="Hold Mine / Fire Active Tool (Left-Click)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 3.5l2 2M11 7l-7.5 7.5a1.5 1.5 0 0 0 2.1 2.1L13.1 9.1M11 4c3 0 5.5 2.5 5.5 5.5"/></svg>
+            <span>MINE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Docked Tool & Block Belt -->
+    <div class="hotbar-dock space-y-1">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 text-11 px-0.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="truncate text-muted">Tool: <strong id="activeToolLabel" class="text-link">Hand Pickaxe</strong></span>
+          <span class="text-muted">•</span>
+          <span class="truncate text-muted">Block: <strong id="activeBlockLabel" class="text-success">Glass Item Pipe</strong></span>
+        </div>
+        <div id="hotbarFilters" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button data-cat="all" class="hb-cat active">All</button>
+          <button data-cat="tools" class="hb-cat">Tools</button>
+          <button data-cat="pipes" class="hb-cat">Logistics</button>
+          <button data-cat="power" class="hb-cat">Power</button>
+          <button data-cat="machines" class="hb-cat">Machines</button>
+        </div>
+      </div>
+      <div id="hotbarStrip" class="hotbar-strip no-scrollbar"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Orbital & Industrial Command Deck -->
+  <div id="deckBackdrop" class="hidden deck-backdrop"></div>
+  <aside id="commandDeck" class="command-deck hidden space-y-2.5 text-xs">
+    <div class="deck-hdr">
+      <div class="font-semibold text-sm tracking-wide">COMMAND DECK</div>
+      <div class="deck-hdr-actions">
+        <button id="btnQuality" class="deck-mini-btn font-mono" title="Toggle Raymarch Lighting Quality">GI: FAST</button>
+        <button id="btnReplayTut" class="deck-mini-btn" title="Replay Guided Tour">Tour</button>
+        <button id="btnCloseDeck" class="hud-icon-btn" title="Close Command Deck (Tab)">✕</button>
+      </div>
+    </div>
+
+    <div class="deck-tabs" id="deckTabs">
+      <button data-tab="elevator" class="deck-tab active">Elevator</button>
+      <button data-tab="tech" class="deck-tab">Tech</button>
+      <button data-tab="cargo" class="deck-tab">Cargo</button>
+      <button data-tab="coop" class="deck-tab">Co-op</button>
+    </div>
+
+    <!-- TAB 1: Space Elevator & Prestige -->
+    <section id="tab-elevator" class="tab-pane space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div id="elevStageTitle" class="font-semibold text-sm">Stage 1: Concrete &amp; Steel Plinth</div>
+          <div class="text-muted text-11">Deliver to Elevator Pad (NE Rim) or Logistics Pipe</div>
+        </div>
+        <span id="prestigeBadge" class="badge-pill font-mono text-warning">P0 (1×)</span>
+      </div>
+
+      <div id="elevStepper" class="elev-stepper"></div>
+
+      <div class="space-y-1">
+        <div class="flex justify-between font-mono text-11">
+          <span>Total Orbital Progress</span>
+          <span id="elevTotalPct">0%</span>
+        </div>
+        <div class="prog-track"><div id="elevTotalBar" class="prog-fill fill-pri" style="width:0%"></div></div>
+        <div class="flex justify-between font-mono text-11 pt-1">
+          <span>Active Stage Progress</span>
+          <span id="elevStagePct">0%</span>
+        </div>
+        <div class="prog-track"><div id="elevStageBar" class="prog-fill fill-ok" style="width:0%"></div></div>
+      </div>
+
+      <div class="border-t pt-2 space-y-1.5">
+        <div class="font-semibold">Missing Stage Components</div>
+        <div id="elevNeededList" class="space-y-1"></div>
+      </div>
+
+      <div class="border-t pt-2 space-y-1.5">
+        <button id="btnPrestige" class="btn-prestige w-full py-2.5 px-3 rounded-xl font-semibold" disabled>
+          Prestige Ascend (Requires Stage 6 + Tech)
+        </button>
+        <div id="prestigeHint" class="text-11 text-muted text-center">
+          Ascension resets the Megapit for a permanent 2× credit multiplier while keeping all Tech &amp; Upgrades.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Tech Tree & No-Asteroids Credit Multipliers -->
+    <section id="tab-tech" class="tab-pane hidden space-y-2.5">
+      <div class="flex items-center justify-between gap-1">
+        <div class="flex gap-1 flex-1">
+          <button id="btnSubTechNodes" class="sub-pill active flex-1">Tech Tree (24)</button>
+          <button id="btnSubUpgrades" class="sub-pill flex-1">Multipliers (9)</button>
         </div>
       </div>
 
-      <!-- Right / Collapsible Drawer: Orbital & Industrial Command Deck (4 Tabs) -->
-      <aside id="commandDeck" class="command-deck hidden card rounded-xl p-2.5 space-y-2.5 text-xs">
-        <div class="deck-tabs" id="deckTabs">
-          <button data-tab="elevator" class="deck-tab active">🚀 Elevator</button>
-          <button data-tab="tech" class="deck-tab">🌳 Tech</button>
-          <button data-tab="cargo" class="deck-tab">🎒 Cargo</button>
-          <button data-tab="coop" class="deck-tab">🌐 Co-op</button>
+      <div id="techNodesPane" class="space-y-2">
+        <div id="techBranchFilters" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 text-11">
+          <button data-branch="-1" class="hb-cat active">All</button>
+          <button data-branch="0" class="hb-cat">Tools</button>
+          <button data-branch="1" class="hb-cat">Auto</button>
+          <button data-branch="2" class="hb-cat">Logistics</button>
+          <button data-branch="3" class="hb-cat">Power</button>
+          <button data-branch="4" class="hb-cat">Prestige</button>
         </div>
+        <div id="techList" class="scroll-list space-y-1.5"></div>
+      </div>
 
-        <!-- TAB 1: Space Elevator & Prestige -->
-        <section id="tab-elevator" class="tab-pane space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <div id="elevStageTitle" class="font-semibold text-sm">Stage 1: Concrete &amp; Steel Plinth</div>
-              <div class="text-muted text-11">Deliver to Elevator Pad (NE Rim) or Logistics Pipe</div>
-            </div>
-            <span id="prestigeBadge" class="badge-pill font-mono text-warning">P0 (1×)</span>
+      <div id="upgradesPane" class="hidden space-y-1.5">
+        <div class="text-11 text-muted">Repeatable No-Asteroids industrial multipliers (Credits only):</div>
+        <div id="upgradeList" class="scroll-list space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Cargo, 6-Stratum Pit Gauges & Power/Fluid Telemetry -->
+    <section id="tab-cargo" class="tab-pane hidden space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-semibold">Miner Backpack <span id="cargoCountLabel" class="font-mono text-link">0/120</span></div>
+          <div id="cargoDistLabel" class="text-11 text-muted">Walk &le; 7.5m to TradePod/Hopper/Elevator</div>
+        </div>
+        <button id="btnCargoDump" class="btn-pri px-2.5 py-1.5 rounded-lg font-semibold">Deposit</button>
+      </div>
+
+      <div id="cargoList" class="cargo-grid"></div>
+
+      <!-- Dynamic Block Configurator (shown when aiming at configurable Tekkit block) -->
+      <div id="aimConfigBox" class="hidden border-t pt-2 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-link" id="aimConfigTitle">Configure Block</span>
+          <span class="font-mono text-11 text-muted" id="aimConfigCoord"></span>
+        </div>
+        <div class="grid-2 gap-1.5">
+          <select id="cfgItemSelect" class="input-box text-11"></select>
+          <select id="cfgModeSelect" class="input-box text-11">
+            <option value="-1">Mode: Keep</option>
+            <option value="0">Logistics: Auto</option>
+            <option value="1">Logistics: Provider</option>
+            <option value="2">Logistics: Supplier</option>
+            <option value="3">Logistics: Crafter</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="text-11 text-muted">Ch:</label>
+          <input id="cfgChannelInput" type="number" min="0" max="255" value="0" class="input-box w-16 text-11 font-mono" />
+          <button id="btnApplyBlockCfg" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">Apply Config</button>
+        </div>
+      </div>
+
+      <div class="border-t pt-2 space-y-1.5">
+        <div class="font-semibold">Megapit 6-Stratum Excavation</div>
+        <div id="stratumGauges" class="space-y-1"></div>
+      </div>
+
+      <div class="border-t pt-2 space-y-1 font-mono text-11 text-muted">
+        <div class="flex justify-between"><span>Power Grid (Gen / Use):</span><span id="telPower" class="text-fg">0 / 0 W</span></div>
+        <div class="flex justify-between"><span>Grid Efficiency:</span><span id="telEff" class="text-fg">100%</span></div>
+        <div class="flex justify-between"><span>Fluids (H2O / Acid / Magma):</span><span id="telFluids" class="text-fg">0 / 0 / 0 mB</span></div>
+        <div class="flex justify-between"><span>Pumps / Quarries / Machines:</span><span id="telMach" class="text-fg">0 / 0 / 0</span></div>
+        <div class="flex justify-between"><span>Pipe Nuggets / Total Shipped:</span><span id="telPipes" class="text-fg">0 / 0</span></div>
+        <div class="flex justify-between"><span>Bricks / 4cm OBBs / Drones:</span><span id="telEngine" class="text-fg">0 / 0 / 0</span></div>
+      </div>
+
+      <div class="flex gap-1.5 pt-1">
+        <button id="btnNewSoloSeed" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">New Solo Seed</button>
+        <button id="btnSetPin" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">Local PIN</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: Co-op WebSocket Server & Crew Roster -->
+    <section id="tab-coop" class="tab-pane hidden space-y-2.5">
+      <div class="space-y-1.5">
+        <div class="font-semibold text-sm">Co-op Industrial Server</div>
+        <label class="block text-11 text-muted">WebSocket URL
+          <input id="coopUrl" type="url" class="input-box w-full mt-0.5 font-mono text-11" placeholder="ws://localhost:8080/ws" />
+        </label>
+        <div class="grid-2 gap-1.5">
+          <label class="block text-11 text-muted">Miner Name
+            <input id="coopName" type="text" maxlength="24" class="input-box w-full mt-0.5 text-11" value="Pioneer" />
+          </label>
+          <label class="block text-11 text-muted">Password (opt)
+            <input id="coopPassword" type="password" maxlength="64" class="input-box w-full mt-0.5 text-11" placeholder="none" />
+          </label>
+        </div>
+        <button id="btnCoopConnect" class="btn-pri w-full py-2 px-3 rounded-xl font-semibold">Connect Co-op</button>
+        <div id="coopStatus" class="coop-status text-11 font-mono">Mode: Solo Local Megapit</div>
+      </div>
+
+      <div class="border-t pt-2 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold">Active Crew Roster</span>
+          <span id="crewCount" class="font-mono text-11 text-muted">1 online</span>
+        </div>
+        <div id="crewList" class="scroll-list-sm space-y-1"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- First-Launch Welcome Overlay -->
+  <div id="welcomeOverlay" class="hidden modal-backdrop">
+    <div class="modal-card space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="tut-step-pill">WELCOME TO VOXELCOMMAND</span>
+        <span class="font-mono text-11 text-muted">MEGAPIT OPS</span>
+      </div>
+      <div class="font-semibold text-base">Industrial Voxel Excavation &amp; Logistics</div>
+      <div class="text-xs text-muted">
+        Automate mining down a 6-stratum hostile Megapit, refine ore across Rim glass pipes, and construct the 6-stage Space Elevator.
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <div class="modal-step-row">
+          <span class="modal-num">1</span>
+          <div><strong>Mine the Megapit:</strong> Look down into the crater and hold MINE (or click) to extract raw strata.</div>
+        </div>
+        <div class="modal-step-row">
+          <span class="modal-num">2</span>
+          <div><strong>Deposit &amp; Pipe:</strong> Dump ore at the Starter Hopper or chain Glass Pipes into Trade Pods &amp; Refineries.</div>
+        </div>
+        <div class="modal-step-row">
+          <span class="modal-num">3</span>
+          <div><strong>Automate &amp; Ascend:</strong> Unlock Quarries, Reactors, and Elevator Stages inside the Command Deck (<span class="kbd">Tab</span>).</div>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="btnTutSkip" class="btn-sec px-3 py-2 text-xs font-medium">Jump Straight In</button>
+        <button id="btnTutStart" class="btn-pri flex-1 px-4 py-2 text-xs font-semibold">Start Guided Tour</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Field Manual Modal (?) -->
+  <div id="helpModal" class="hidden modal-backdrop">
+    <div class="modal-card space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-sm">Field Manual &amp; Controls</span>
+        <button id="btnHelpClose" class="hud-icon-btn" title="Close">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="item-card">
+          <div class="font-semibold text-link">Desktop Controls</div>
+          <div class="grid-2 gap-1 text-11 text-muted">
+            <div><span class="kbd">WASD</span> Move</div>
+            <div><span class="kbd">Drag</span> Look around</div>
+            <div><span class="kbd">Click</span> Mine / Fire Tool</div>
+            <div><span class="kbd">Space</span> Jetpack</div>
+            <div><span class="kbd">B</span> / <span class="kbd">R-Click</span> Place Block</div>
+            <div><span class="kbd">X</span> Dismantle Block</div>
+            <div><span class="kbd">F</span> Deposit Ore</div>
+            <div><span class="kbd">1-6</span> / <span class="kbd">Q E</span> Hotbar</div>
+            <div><span class="kbd">Tab</span> Command Deck</div>
+            <div><span class="kbd">H</span> This Manual</div>
           </div>
-
-          <div id="elevStepper" class="elev-stepper"></div>
-
-          <div class="space-y-1">
-            <div class="flex justify-between font-mono text-11">
-              <span>Total Orbital Progress</span>
-              <span id="elevTotalPct">0%</span>
-            </div>
-            <div class="prog-track"><div id="elevTotalBar" class="prog-fill fill-pri" style="width:0%"></div></div>
-            <div class="flex justify-between font-mono text-11 pt-1">
-              <span>Active Stage Progress</span>
-              <span id="elevStagePct">0%</span>
-            </div>
-            <div class="prog-track"><div id="elevStageBar" class="prog-fill fill-ok" style="width:0%"></div></div>
+        </div>
+        <div class="item-card">
+          <div class="font-semibold text-link">Touch Controls</div>
+          <div class="text-11 text-muted">
+            Use the left thumbstick to walk, drag anywhere on the 3D scene to look, tap or hold <strong>MINE</strong> on emerald targets, and use <strong>PLACE / DEL / DUMP / JET</strong> on the right cluster.
           </div>
-
-          <div class="border-t pt-2 space-y-1.5">
-            <div class="font-semibold">Missing Stage Components</div>
-            <div id="elevNeededList" class="space-y-1"></div>
+        </div>
+        <div class="item-card">
+          <div class="font-semibold text-success">Logistics Loop</div>
+          <div class="text-11 text-muted">
+            A pre-built Starter Hopper → Glass Pipe → Trade Pod line awaits near spawn. Place <strong>Drills / Quarries</strong> in the pit, link generators for 100% grid efficiency, and ship parts to the NE Rim Elevator Pad.
           </div>
-
-          <div class="border-t pt-2 space-y-1.5">
-            <button id="btnPrestige" class="btn-prestige w-full py-2.5 px-3 rounded-xl font-semibold" disabled>
-              ✨ Prestige Ascend (Requires Stage 6 + Tech)
-            </button>
-            <div id="prestigeHint" class="text-11 text-muted text-center">
-              Ascension resets the Megapit for a permanent 2× credit multiplier while keeping all Tech &amp; Upgrades.
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: Tech Tree & No-Asteroids Credit Multipliers -->
-        <section id="tab-tech" class="tab-pane hidden space-y-2.5">
-          <div class="flex items-center justify-between gap-1">
-            <div class="flex gap-1 flex-1">
-              <button id="btnSubTechNodes" class="sub-pill active flex-1">🌳 Tech (24)</button>
-              <button id="btnSubUpgrades" class="sub-pill flex-1">⚡ Multipliers (9)</button>
-            </div>
-          </div>
-
-          <div id="techNodesPane" class="space-y-2">
-            <div id="techBranchFilters" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 text-11">
-              <button data-branch="-1" class="hb-cat active">All</button>
-              <button data-branch="0" class="hb-cat">Tools</button>
-              <button data-branch="1" class="hb-cat">Auto</button>
-              <button data-branch="2" class="hb-cat">Logistics</button>
-              <button data-branch="3" class="hb-cat">Power</button>
-              <button data-branch="4" class="hb-cat">Prestige</button>
-            </div>
-            <div id="techList" class="scroll-list space-y-1.5"></div>
-          </div>
-
-          <div id="upgradesPane" class="hidden space-y-1.5">
-            <div class="text-11 text-muted">Repeatable No-Asteroids industrial multipliers (Credits only):</div>
-            <div id="upgradeList" class="scroll-list space-y-1.5"></div>
-          </div>
-        </section>
-
-        <!-- TAB 3: Cargo, 6-Stratum Pit Gauges & Power/Fluid Telemetry -->
-        <section id="tab-cargo" class="tab-pane hidden space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="font-semibold">Miner Backpack <span id="cargoCountLabel" class="font-mono text-link">0/120</span></div>
-              <div id="cargoDistLabel" class="text-11 text-muted">Walk &le; 7.5m to TradePod/Hopper/Elevator</div>
-            </div>
-            <button id="btnCargoDump" class="btn-pri px-2.5 py-1.5 rounded-lg font-semibold">📦 Deposit</button>
-          </div>
-
-          <div id="cargoList" class="cargo-grid"></div>
-
-          <!-- Dynamic Block Configurator (shown when aiming at configurable Tekkit block) -->
-          <div id="aimConfigBox" class="hidden border-t pt-2 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold text-link" id="aimConfigTitle">Configure Block</span>
-              <span class="font-mono text-11 text-muted" id="aimConfigCoord"></span>
-            </div>
-            <div class="grid-2 gap-1.5">
-              <select id="cfgItemSelect" class="input-box text-11"></select>
-              <select id="cfgModeSelect" class="input-box text-11">
-                <option value="-1">Mode: Keep</option>
-                <option value="0">Logistics: Auto</option>
-                <option value="1">Logistics: Provider</option>
-                <option value="2">Logistics: Supplier</option>
-                <option value="3">Logistics: Crafter</option>
-              </select>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <label class="text-11 text-muted">Ch:</label>
-              <input id="cfgChannelInput" type="number" min="0" max="255" value="0" class="input-box w-16 text-11 font-mono" />
-              <button id="btnApplyBlockCfg" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">Apply Config</button>
-            </div>
-          </div>
-
-          <div class="border-t pt-2 space-y-1.5">
-            <div class="font-semibold">Megapit 6-Stratum Excavation</div>
-            <div id="stratumGauges" class="space-y-1"></div>
-          </div>
-
-          <div class="border-t pt-2 space-y-1 font-mono text-11 text-muted">
-            <div class="flex justify-between"><span>Power Grid (Gen / Use):</span><span id="telPower" class="text-fg">0 / 0 W</span></div>
-            <div class="flex justify-between"><span>Grid Efficiency:</span><span id="telEff" class="text-fg">100%</span></div>
-            <div class="flex justify-between"><span>Fluids (H2O / Acid / Magma):</span><span id="telFluids" class="text-fg">0 / 0 / 0 mB</span></div>
-            <div class="flex justify-between"><span>Pumps / Quarries / Machines:</span><span id="telMach" class="text-fg">0 / 0 / 0</span></div>
-            <div class="flex justify-between"><span>Pipe Nuggets / Total Shipped:</span><span id="telPipes" class="text-fg">0 / 0</span></div>
-            <div class="flex justify-between"><span>Bricks / 4cm OBBs / Drones:</span><span id="telEngine" class="text-fg">0 / 0 / 0</span></div>
-          </div>
-
-          <div class="flex gap-1.5 pt-1">
-            <button id="btnNewSoloSeed" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">🎲 New Solo Seed</button>
-            <button id="btnSetPin" class="btn-sec flex-1 py-1.5 px-2 rounded-lg font-medium text-11">🔒 Local PIN</button>
-          </div>
-        </section>
-
-        <!-- TAB 4: Co-op WebSocket Server & Crew Roster -->
-        <section id="tab-coop" class="tab-pane hidden space-y-2.5">
-          <div class="space-y-1.5">
-            <div class="font-semibold text-sm">Co-op Industrial Server</div>
-            <label class="block text-11 text-muted">WebSocket URL
-              <input id="coopUrl" type="url" class="input-box w-full mt-0.5 font-mono text-11" placeholder="ws://localhost:8080/ws" />
-            </label>
-            <div class="grid-2 gap-1.5">
-              <label class="block text-11 text-muted">Miner Name
-                <input id="coopName" type="text" maxlength="24" class="input-box w-full mt-0.5 text-11" value="Pioneer" />
-              </label>
-              <label class="block text-11 text-muted">Password (opt)
-                <input id="coopPassword" type="password" maxlength="64" class="input-box w-full mt-0.5 text-11" placeholder="none" />
-              </label>
-            </div>
-            <button id="btnCoopConnect" class="btn-pri w-full py-2 px-3 rounded-xl font-semibold">🔌 Connect Co-op</button>
-            <div id="coopStatus" class="coop-status text-11 font-mono">Mode: Solo Local Megapit</div>
-          </div>
-
-          <div class="border-t pt-2 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-semibold">Active Crew Roster</span>
-              <span id="crewCount" class="font-mono text-11 text-muted">1 online</span>
-            </div>
-            <div id="crewList" class="scroll-list-sm space-y-1"></div>
-          </div>
-        </section>
-      </aside>
-
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button id="btnHelpTutorial" class="btn-sec flex-1 py-2 px-3 text-xs font-semibold">Replay Guided Tour</button>
+        <button onclick="document.getElementById('helpModal').classList.add('hidden')" class="btn-pri px-4 py-2 text-xs font-semibold">Done</button>
+      </div>
     </div>
   </div>
 
@@ -1026,6 +1476,18 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     return best;
   }
 
+  bool isSolidVoxel(ivec3 v) {
+    ivec3 dimsV = u_dimsBricks * 8;
+    if (v.x < 0 || v.y < 0 || v.z < 0 || v.x >= dimsV.x || v.y >= dimsV.y || v.z >= dimsV.z) return false;
+    ivec3 b = v >> 3;
+    ivec4 mc = readMacroVis(b);
+    if (mc.x == 0) return false;
+    if (mc.x == 1) return true;
+    int poolIdx = mc.y + (mc.z << 8);
+    int lIdx = ((v.z & 7) << 6) | ((v.y & 7) << 3) | (v.x & 7);
+    return texelFetch(u_brickPoolTex, ivec2(((poolIdx & 3) << 9) | lIdx, poolIdx >> 2), 0).g > 0.5;
+  }
+
   float voxelGrain(ivec3 v) {
     uvec3 uv = uvec3(max(v, ivec3(0)));
     uint h = (uv.x * 73856093u) ^ (uv.y * 19349663u) ^ (uv.z * 83492791u);
@@ -1064,11 +1526,11 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         float ex = min(abs(p.x - bmin.x), abs(p.x - bmax.x));
         float ey = min(abs(p.y - bmin.y), abs(p.y - bmax.y));
         float ez = min(abs(p.z - bmin.z), abs(p.z - bmax.z));
-        float wire = ((ex < edgeW && ey < edgeW) || (ey < edgeW && ez < edgeW) || (ex < edgeW && ez < edgeW)) ? 0.65 : 0.09;
+        float wire = ((ex < edgeW && ey < edgeW) || (ey < edgeW && ez < edgeW) || (ex < edgeW && ez < edgeW)) ? 0.72 : 0.07;
         float scan = 0.78 + 0.22 * sin(p.y * 12.0 - u_time * 5.0);
         vec3 col = activeMode > 0.85
-          ? vec3(0.16, 0.96, 0.72)
-          : (activeMode > 0.55 ? vec3(0.98, 0.66, 0.18) : vec3(0.18, 0.82, 1.0));
+          ? vec3(0.06, 0.88, 0.56)
+          : (activeMode > 0.55 ? vec3(0.95, 0.52, 0.08) : vec3(0.08, 0.68, 0.98));
         glow += col * wire * scan;
       }
     }
@@ -1091,13 +1553,13 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
       + u_up * (ndc.y * u_tanHalfFov)
     );
 
-    vec3 sunDir = normalize(vec3(0.54, 0.78, 0.35));
+    vec3 sunDir = normalize(vec3(0.58, 0.66, 0.48));
     float skyT = clamp(rayDir.y * 0.5 + 0.5, 1e-4, 1.0);
-    vec3 skyCol = mix(u_skyHorizon, u_skyZenith, pow(max(skyT, 1e-4), 0.72));
+    vec3 skyCol = mix(u_skyHorizon, u_skyZenith, pow(max(skyT, 1e-4), 0.78));
     float sunDot = max(dot(rayDir, sunDir), 0.0);
     if (sunDot > 1e-4) {
-      skyCol += vec3(1.0, 0.88, 0.68) * pow(max(sunDot, 1e-4), 48.0) * 0.70;
-      skyCol += vec3(1.0, 0.96, 0.86) * smoothstep(0.996, 0.9994, sunDot) * 1.4;
+      skyCol += vec3(1.0, 0.78, 0.46) * pow(max(sunDot, 1e-4), 48.0) * 0.65;
+      skyCol += vec3(1.0, 0.94, 0.82) * smoothstep(0.996, 0.9994, sunDot) * 1.65;
     }
 
     HitInfo hit = traceScene(u_eye, rayDir, 220.0, u_maxSteps);
@@ -1107,9 +1569,40 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     if (hit.hit) {
       depthT = hit.tDist;
       vec4 mat = texelFetch(u_paletteTex, ivec2(clamp(hit.matId, 0, 255), 0), 0);
-      float grain = 0.90 + 0.18 * voxelGrain(hit.voxel);
-      vec3 albedo = mat.rgb * grain;
+      vec3 linRgb = pow(max(mat.rgb, vec3(1e-4)), vec3(2.2));
+      float grain = 0.88 + 0.24 * voxelGrain(hit.voxel);
+
+      float ao = 1.0;
+      float bevel = 1.0;
+      if (!hit.isObb && hit.tDist < 26.0) {
+        ivec3 nOff = ivec3(round(hit.normal));
+        ivec3 sBase = hit.voxel + nOff;
+        vec3 nAbs = abs(hit.normal);
+        ivec3 t1 = (nAbs.x > 0.5) ? ivec3(0, 1, 0) : ivec3(1, 0, 0);
+        ivec3 t2 = (nAbs.z > 0.5) ? ivec3(0, 1, 0) : ivec3(0, 0, 1);
+        vec3 vFrac = clamp(hit.hitPos / VOXEL_SIZE - vec3(hit.voxel), 0.0, 1.0);
+        float fu = dot(vFrac, vec3(t1));
+        float fv = dot(vFrac, vec3(t2));
+        float occ = 0.0;
+        if (isSolidVoxel(sBase - t1)) occ += (1.0 - fu);
+        if (isSolidVoxel(sBase + t1)) occ += fu;
+        if (isSolidVoxel(sBase - t2)) occ += (1.0 - fv);
+        if (isSolidVoxel(sBase + t2)) occ += fv;
+        ao = clamp(1.0 - occ * 0.28, 0.50, 1.0);
+        float edgeD = min(min(fu, 1.0 - fu), min(fv, 1.0 - fv));
+        float bevelMask = clamp(1.0 - hit.tDist * 0.038, 0.0, 1.0);
+        bevel = mix(1.0, 0.88 + 0.12 * smoothstep(0.0, 0.11, edgeD), bevelMask);
+      }
+
+      vec3 faceTint = hit.normal.y > 0.5
+        ? vec3(1.04)
+        : (hit.normal.y < -0.5
+          ? vec3(0.76)
+          : (abs(hit.normal.x) > 0.5 ? vec3(0.92, 0.94, 0.98) : vec3(0.98, 0.96, 0.92)));
+
+      vec3 albedo = linRgb * grain * bevel * faceTint;
       float emissive = mat.a * 4.0;
+      vec3 emissiveCol = pow(max(mat.rgb, vec3(1e-4)), vec3(1.6)) * emissive * 1.35;
 
       vec3 surfOrig = hit.hitPos + hit.normal * 0.08;
       float ndl = max(dot(hit.normal, sunDir), 0.0);
@@ -1118,8 +1611,11 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         if (traceShadowRay(surfOrig, sunDir, 48.0)) shadow = 0.24;
       }
 
-      vec3 totalLight = mix(vec3(0.18, 0.19, 0.23), vec3(0.38, 0.44, 0.54), hit.normal.y * 0.5 + 0.5);
-      totalLight += vec3(1.32, 1.20, 1.02) * ndl * shadow;
+      vec3 backDir = normalize(vec3(-0.55, 0.38, -0.48));
+      float backFill = max(dot(hit.normal, backDir), 0.0);
+      vec3 totalLight = mix(vec3(0.14, 0.17, 0.24), vec3(0.32, 0.40, 0.54), hit.normal.y * 0.5 + 0.5) * ao;
+      totalLight += vec3(0.22, 0.28, 0.38) * backFill * mix(0.65, 1.0, ao);
+      totalLight += vec3(2.40, 2.08, 1.58) * ndl * shadow * mix(0.68, 1.0, ao);
 
       for (int li = 0; li < 16; li++) {
         if (li >= u_lightCount) break;
@@ -1130,7 +1626,7 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         if (dist < lRad && dist > 0.05) {
           float lNdl = max(dot(hit.normal, toL / dist), 0.0);
           float tAtt = clamp(1.0 - dist / lRad, 0.0, 1.0);
-          totalLight += u_lightColInt[li].rgb * u_lightColInt[li].w * lNdl * (tAtt * tAtt);
+          totalLight += u_lightColInt[li].rgb * u_lightColInt[li].w * 1.45 * lNdl * (tAtt * tAtt);
         }
       }
 
@@ -1143,15 +1639,16 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
           HitInfo bh = traceBrickmap(surfOrig, bDir, 7.0, 32);
           if (bh.hit) {
             vec4 bmat = texelFetch(u_paletteTex, ivec2(clamp(bh.matId, 0, 255), 0), 0);
-            giAccum += bmat.rgb * (0.18 + bmat.a * 4.8);
+            vec3 bLin = pow(max(bmat.rgb, vec3(1e-4)), vec3(2.2));
+            giAccum += bLin * (0.18 + bmat.a * 5.2);
           } else {
-            giAccum += u_skyHorizon * 0.28;
+            giAccum += u_skyHorizon * 0.24;
           }
         }
-        totalLight += giAccum / float(u_giBounces);
+        totalLight += (giAccum / float(u_giBounces)) * ao;
       }
 
-      vec3 lit = albedo * totalLight + mat.rgb * emissive;
+      vec3 lit = albedo * totalLight + emissiveCol;
 
       // Specular & Fresnel highlights for Glass Pipes and Elevator/Machinery metals
       bool isGlass = (hit.matId == 30 || hit.matId == 32 || hit.matId == 33);
@@ -1160,17 +1657,18 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         vec3 viewDir = normalize(u_eye - hit.hitPos);
         vec3 halfV = normalize(sunDir + viewDir);
         float specPow = isGlass ? 48.0 : 28.0;
-        float spec = pow(max(dot(hit.normal, halfV), 1e-4), specPow) * (isGlass ? 0.90 : 0.48);
+        float spec = pow(max(dot(hit.normal, halfV), 1e-4), specPow) * (isGlass ? 1.10 : 0.60);
         float fres = pow(max(1.0 - max(dot(hit.normal, viewDir), 0.0), 1e-4), 3.0) * (isGlass ? 0.55 : 0.22);
         lit += vec3(0.84, 0.95, 1.0) * (spec * shadow + fres);
       }
 
-      float fog = 1.0 - exp(-hit.tDist * 0.0065);
-      radiance = mix(lit, u_skyHorizon * 0.92, clamp(fog, 0.0, 0.80));
+      float fog = clamp(1.0 - exp(-max(hit.tDist - 20.0, 0.0) * 0.0085), 0.0, 0.48);
+      radiance = mix(lit, u_skyHorizon * 0.88, fog);
     }
 
     radiance += evalHolograms(u_eye, rayDir, depthT);
-    vec3 mapped = pow(max(acesTonemap(radiance), vec3(1e-5)), vec3(1.0 / 2.2));
+    float vig = 1.0 - 0.16 * dot(ndc, ndc);
+    vec3 mapped = pow(max(acesTonemap(radiance * 1.15 * vig), vec3(1e-5)), vec3(1.0 / 2.2));
     fragColor = vec4(mapped, 1.0);
   }`;
 
@@ -1354,15 +1852,23 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     mineHeld: false,
     jetHeld: false,
     heldKeys: new Set(),
-    skyHorizon: [0.68, 0.77, 0.87],
-    skyZenith: [0.16, 0.38, 0.70],
+    skyHorizon: [0.22, 0.35, 0.52],
+    skyZenith: [0.025, 0.085, 0.24],
     ws: null,
     wsStatus: "Solo Local Megapit",
     forceUiRefresh: true,
     lastMetaPoll: 0,
     lastUiRender: 0,
     lastToastMsg: "",
-    toastUntil: 0
+    toastUntil: 0,
+    tutStep: -1,
+    tutPlaced: false,
+    tutDumped: false,
+    deckOpen: false,
+    setDeckOpen: null,
+    initYaw: -Math.PI * 0.5,
+    initPitch: -0.18,
+    initPos: [16.5, 21.0, 29.08]
   };
 
   function safeStorageGet(k) {
@@ -1454,6 +1960,32 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     return ((hi >>> (techIdx - 32)) & 1) !== 0;
   }
 
+  function svgIcon(kind) {
+    const p = {
+      pick: '<path d="M14.5 3.5l2 2M11 7l-7.5 7.5a1.5 1.5 0 0 0 2.1 2.1L13.1 9.1M11 4c3 0 5.5 2.5 5.5 5.5"/>',
+      drill: '<path d="M4 12l8-8 4 4-8 8-4 1 1-5zM10 6l4 4"/>',
+      laser: '<path d="M3 12h6l2-3 2 6 2-3h6"/>',
+      fluid: '<path d="M12 2.5s5 5.4 5 9a5 5 0 0 1-10 0c0-3.6 5-9 5-9z"/>',
+      wrench: '<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17l-1-1 5.3-5.3a4 4 0 0 1 5.4-5.4l-2.2 2.2 1 1z"/>',
+      logistics: '<path d="M3 8h11m-3-3l3 3-3 3M21 16H10m3-3l-3 3 3 3"/>',
+      pipes: '<path d="M3 8h11m-3-3l3 3-3 3M21 16H10m3-3l-3 3 3 3"/>',
+      drills: '<path d="M7 4h10l-2 5H9L7 4zm2 5h6l-3 11-3-11z"/>',
+      power: '<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/>',
+      machines: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm4 4h8v4H8v-4z"/>',
+      lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/>'
+    };
+    const body = p[kind] || p.machines;
+    return '<svg class="hb-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
+  }
+
+  function toolSvgKind(idx) {
+    if (idx === 0) return "pick";
+    if (idx === 1) return "drill";
+    if (idx === 2) return "laser";
+    if (idx === 3) return "fluid";
+    return idx === 4 ? "wrench" : "drill";
+  }
+
   function renderHotbar() {
     const strip = document.getElementById("hotbarStrip");
     if (!strip || !state.wasm || !state.catalog) return;
@@ -1470,21 +2002,20 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     if (state.hotbarCat === "all" || state.hotbarCat === "tools") {
       state.catalog.tools.forEach((t, idx) => {
         const unlocked = isTechUnlocked(TOOL_REQ_TECH[idx]);
-        const tm = TOOL_META[idx] || { icon: "⛏️", short: t.name };
+        const tm = TOOL_META[idx] || { icon: "", short: t.name };
         const btn = document.createElement("button");
         btn.className = "hb-item" + (idx === activeTool ? " active-tool" : "") + (unlocked ? "" : " locked");
-        btn.innerHTML = `
-          <div class="flex items-center justify-between w-full">
-            <span>${tm.icon}</span>
-            <span class="hb-tag">${unlocked ? "T" + (idx + 1) : "🔒"}</span>
-          </div>
-          <div class="font-semibold truncate w-full">${tm.short}</div>
-        `;
+        btn.innerHTML =
+          '<div class="hb-top">' +
+            '<span class="hb-ico">' + svgIcon(toolSvgKind(idx)) + '</span>' +
+            '<span class="hb-tag">' + (unlocked ? "T" + (idx + 1) : svgIcon("lock")) + '</span>' +
+          '</div>' +
+          '<div class="hb-name">' + tm.short + '</div>';
         btn.onclick = () => {
           const ok = state.wasm.wasm_select_tool(idx);
           if (!ok && TOOL_REQ_TECH[idx] >= 0) {
             const req = state.catalog.tech[TOOL_REQ_TECH[idx]];
-            showToast(`Locked: Unlock "${req ? req.name : "Tech"}" in Tech tab`);
+            showToast('Locked: Unlock "' + (req ? req.name : "Tech") + '" in Tech tab');
           }
           drainAndSendTx();
           state.forceUiRefresh = true;
@@ -1494,23 +2025,22 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     }
 
     state.catalog.blocks.forEach((b, idx) => {
-      const bm = BLOCK_META[idx] || { icon: "🧱", short: b.name, cat: "machines", reqTech: -1 };
+      const bm = BLOCK_META[idx] || { icon: "", short: b.name, cat: "machines", reqTech: -1 };
       if (state.hotbarCat !== "all" && state.hotbarCat !== bm.cat) return;
       const unlocked = isTechUnlocked(bm.reqTech);
       const btn = document.createElement("button");
       btn.className = "hb-item" + (idx === activeBlock ? " active-block" : "") + (unlocked ? "" : " locked");
-      btn.innerHTML = `
-        <div class="flex items-center justify-between w-full">
-          <span>${bm.icon}</span>
-          <span class="hb-tag">${unlocked ? (b.pit ? "PIT" : "RIM") : "🔒"}</span>
-        </div>
-        <div class="font-semibold truncate w-full">${bm.short}</div>
-      `;
+      btn.innerHTML =
+        '<div class="hb-top">' +
+          '<span class="hb-ico">' + svgIcon(bm.cat || "machines") + '</span>' +
+          '<span class="hb-tag">' + (unlocked ? (b.pit ? "PIT" : "RIM") : svgIcon("lock")) + '</span>' +
+        '</div>' +
+        '<div class="hb-name">' + bm.short + '</div>';
       btn.onclick = () => {
         const ok = state.wasm.wasm_select_block(idx);
         if (!ok && bm.reqTech >= 0) {
           const req = state.catalog.tech[bm.reqTech];
-          showToast(`Locked: Unlock "${req ? req.name : "Tech"}" in Tech tab`);
+          showToast('Locked: Unlock "' + (req ? req.name : "Tech") + '" in Tech tab');
         }
         drainAndSendTx();
         state.forceUiRefresh = true;
@@ -1534,7 +2064,7 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
 
       const stDef = state.catalog.elevatorStages[Math.min(stage, 5)];
       document.getElementById("elevStageTitle").textContent = completed
-        ? "✨ Space Elevator Complete (Stage 6/6)"
+        ? "Space Elevator Complete (Stage 6/6)"
         : (stDef ? stDef.name : "Space Elevator");
       document.getElementById("prestigeBadge").textContent = `P${prestige} (${meta.prestigeMult || 1}×)`;
       document.getElementById("elevTotalPct").textContent = `${totalPct}%`;
@@ -1579,8 +2109,8 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
       const btnP = document.getElementById("btnPrestige");
       btnP.disabled = !meta.canPrestige;
       btnP.textContent = meta.canPrestige
-        ? `✨ Prestige Ascend (→ ${(meta.prestigeMult || 1) * 2}× Credits!)`
-        : "✨ Prestige Ascend (Stage 6 + Tech Required)";
+        ? `Prestige Ascend (→ ${(meta.prestigeMult || 1) * 2}× Credits!)`
+        : "Prestige Ascend (Stage 6 + Tech Required)";
     } else if (state.activeTab === "tech") {
       const shipped = new Uint32Array(mem, state.wasm.wasm_shipped_ptr(), 24);
       const credits = meta.credits !== undefined ? Number(meta.credits) : Math.round(st[1]);
@@ -1802,22 +2332,106 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
       };
     });
 
-    // Mobile drawer toggle
-    document.getElementById("btnMobileDeckToggle").onclick = () => {
-      document.getElementById("commandDeck").classList.toggle("hidden");
+    // Slide-over Command Deck controls
+    const setDeckOpen = (open) => {
+      state.deckOpen = !!open;
+      const deck = document.getElementById("commandDeck");
+      const bd = document.getElementById("deckBackdrop");
+      if (deck) {
+        deck.classList.toggle("open", state.deckOpen);
+        deck.classList.toggle("hidden", !state.deckOpen);
+      }
+      if (bd) bd.classList.toggle("hidden", !state.deckOpen);
+      state.forceUiRefresh = true;
     };
+    state.setDeckOpen = setDeckOpen;
+
+    const openDeckTab = (tabName) => {
+      state.activeTab = tabName;
+      document.querySelectorAll("#deckTabs .deck-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("hidden", p.id !== "tab-" + tabName));
+      setDeckOpen(true);
+    };
+
+    document.getElementById("btnMobileDeckToggle").onclick = () => setDeckOpen(!state.deckOpen);
+    const btnCloseDeck = document.getElementById("btnCloseDeck");
+    if (btnCloseDeck) btnCloseDeck.onclick = () => setDeckOpen(false);
+    const deckBackdrop = document.getElementById("deckBackdrop");
+    if (deckBackdrop) deckBackdrop.onclick = () => setDeckOpen(false);
+    const hudStageBtn = document.getElementById("hudStage");
+    if (hudStageBtn) hudStageBtn.onclick = () => openDeckTab("elevator");
+
+    // Field Manual & Guided Tutorial buttons
+    const btnHelp = document.getElementById("btnHelp");
+    if (btnHelp) {
+      btnHelp.onclick = () => {
+        const hm = document.getElementById("helpModal");
+        if (hm) hm.classList.toggle("hidden");
+      };
+    }
+    const btnHelpClose = document.getElementById("btnHelpClose");
+    if (btnHelpClose) {
+      btnHelpClose.onclick = () => {
+        const hm = document.getElementById("helpModal");
+        if (hm) hm.classList.add("hidden");
+      };
+    }
+
+    const startTutorial = () => {
+      setDeckOpen(false);
+      const hm = document.getElementById("helpModal");
+      if (hm) hm.classList.add("hidden");
+      const wel = document.getElementById("welcomeOverlay");
+      if (wel) wel.classList.add("hidden");
+      safeStorageRemove("vc_tut_v1");
+      state.tutStep = 0;
+      state.tutPlaced = false;
+      state.tutDumped = false;
+      if (state.wasm) {
+        const st = new Float32Array(state.wasm.memory.buffer, state.wasm.wasm_stats_ptr(), state.wasm.wasm_stats_len());
+        state.initYaw = st[23];
+        state.initPitch = st[24];
+        state.initPos = [st[17], st[18], st[19]];
+      }
+      state.forceUiRefresh = true;
+    };
+
+    const btnTutStart = document.getElementById("btnTutStart");
+    if (btnTutStart) btnTutStart.onclick = startTutorial;
+    const btnReplayTut = document.getElementById("btnReplayTut");
+    if (btnReplayTut) btnReplayTut.onclick = startTutorial;
+    const btnHelpTutorial = document.getElementById("btnHelpTutorial");
+    if (btnHelpTutorial) btnHelpTutorial.onclick = startTutorial;
+
+    const skipTutorial = () => {
+      const wel = document.getElementById("welcomeOverlay");
+      const ban = document.getElementById("tutBanner");
+      if (wel) wel.classList.add("hidden");
+      if (ban) ban.classList.add("hidden");
+      state.tutStep = -1;
+      safeStorageSet("vc_tut_v1", "done");
+      state.forceUiRefresh = true;
+    };
+    const btnTutSkip = document.getElementById("btnTutSkip");
+    if (btnTutSkip) btnTutSkip.onclick = skipTutorial;
+    const btnTutDismiss = document.getElementById("btnTutDismiss");
+    if (btnTutDismiss) btnTutDismiss.onclick = skipTutorial;
 
     // Quality toggle
     const btnQual = document.getElementById("btnQuality");
     btnQual.onclick = () => {
       state.ultraGi = !state.ultraGi;
-      btnQual.textContent = state.ultraGi ? "✨ Ultra GI" : "⚡ Fast";
+      btnQual.textContent = state.ultraGi ? "GI: ULTRA" : "GI: FAST";
     };
 
     // Action buttons
     const doPlace = () => {
       if (!state.wasm) return;
-      if (!state.wasm.wasm_place_block()) showToast("Aim at Rim or Pit surface within 18m to place block");
+      if (state.wasm.wasm_place_block()) {
+        state.tutPlaced = true;
+      } else {
+        showToast("Aim at Rim or Pit surface within 18m to place block");
+      }
       drainAndSendTx();
       state.forceUiRefresh = true;
     };
@@ -1829,7 +2443,19 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     };
     const doDump = () => {
       if (!state.wasm) return;
-      state.wasm.wasm_deposit_backpack();
+      const stBefore = new Float32Array(state.wasm.memory.buffer, state.wasm.wasm_stats_ptr(), state.wasm.wasm_stats_len());
+      const bpBefore = Math.round(stBefore[32]);
+      const deposited = state.wasm.wasm_deposit_backpack();
+      const stAfter = new Float32Array(state.wasm.memory.buffer, state.wasm.wasm_stats_ptr(), state.wasm.wasm_stats_len());
+      const bpAfter = Math.round(stAfter[32]);
+      if (deposited || bpAfter < bpBefore) {
+        state.tutDumped = true;
+        showToast("Deposited ore into Rim receiver!");
+      } else if (bpBefore <= 0) {
+        showToast("Backpack empty — mine ore in the Megapit first");
+      } else {
+        showToast("Move within 7.5m of Starter Hopper or Trade Pod to deposit");
+      }
       drainAndSendTx();
       state.forceUiRefresh = true;
     };
@@ -1842,7 +2468,7 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
     document.getElementById("btnPrestige").onclick = () => {
       if (!state.wasm) return;
       if (state.wasm.wasm_trigger_prestige()) {
-        showToast("✨ Orbital Prestige Ascension complete!", 3500);
+        showToast("Orbital Prestige Ascension complete!", 3500);
       }
       drainAndSendTx();
       state.forceUiRefresh = true;
@@ -2061,7 +2687,22 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
 
     // Desktop keyboard shortcuts
     window.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.code === "Tab") {
+        e.preventDefault();
+        if (state.setDeckOpen) state.setDeckOpen(!state.deckOpen);
+        return;
+      }
+      if (e.code === "KeyH") {
+        const hm = document.getElementById("helpModal");
+        if (hm) hm.classList.toggle("hidden");
+        return;
+      }
+      if (e.code === "Escape") {
+        const hm = document.getElementById("helpModal");
+        if (hm && !hm.classList.contains("hidden")) { hm.classList.add("hidden"); return; }
+        if (state.deckOpen && state.setDeckOpen) { state.setDeckOpen(false); return; }
+      }
       state.heldKeys.add(e.code);
       if (!state.wasm) return;
       if (e.code >= "Digit1" && e.code <= "Digit6") {
@@ -2199,10 +2840,15 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
       const initSt = new Float32Array(wasm.memory.buffer, wasm.wasm_stats_ptr(), wasm.wasm_stats_len());
       state.yaw = initSt[23];
       state.pitch = initSt[24];
+      state.initYaw = initSt[23];
+      state.initPitch = initSt[24];
+      state.initPos = [initSt[17], initSt[18], initSt[19]];
       state.eye = [initSt[20], initSt[21], initSt[22]];
       refreshMetadata();
       renderHotbar();
       renderActiveTab();
+      const wel = document.getElementById("welcomeOverlay");
+      if (wel && !safeStorageGet("vc_tut_v1")) wel.classList.remove("hidden");
 
       if (badge) {
         badge.textContent = "INIT WEBGL2…";
@@ -2326,6 +2972,89 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
       const bpMinArr = new Float32Array(64);
       const bpMaxArr = new Float32Array(64);
 
+      function updateTutorial(st, meta, credVal) {
+        const banner = document.getElementById("tutBanner");
+        if (!banner) return;
+        if (state.tutStep < 0 || state.tutStep >= 6) {
+          banner.classList.add("hidden");
+          return;
+        }
+        banner.classList.remove("hidden");
+
+        const bpUsed = Math.round(st[32]);
+        const activeTool = Math.round(st[30]);
+        const tDef = state.catalog && state.catalog.tools[activeTool];
+        const tRange = tDef ? tDef.range : 5.5;
+        const aim = (meta && meta.aim) || { hit: false, dist: 99, blockIdx: -1 };
+        const nearD = meta && meta.nearDepositDist !== undefined ? meta.nearDepositDist : 99;
+        const lookDelta = Math.abs(state.yaw - state.initYaw) + Math.abs(state.pitch - state.initPitch);
+        const moveDelta = Math.hypot(st[17] - state.initPos[0], st[19] - state.initPos[2]);
+
+        const STEPS = [
+          {
+            title: "Orient & Approach the Megapit",
+            desc: "Drag the viewport to look around, then push the left stick (or WASD) to step toward the pit edge.",
+            hint: () => (lookDelta <= 0.25 ? "Drag viewport to look around" : ("Step toward pit edge (" + moveDelta.toFixed(1) + " / 1.8m)")),
+            done: () => lookDelta > 0.25 && moveDelta > 1.8
+          },
+          {
+            title: "Extract First Ore",
+            desc: "Aim at exposed rock inside the pit within " + tRange + "m and hold MINE (or click viewport).",
+            hint: () => (aim.hit && aim.blockIdx < 0 && aim.dist <= tRange)
+              ? ("Target locked (" + aim.dist.toFixed(1) + "m) — hold MINE")
+              : ("Move closer & aim at pit terrain (<= " + tRange + "m)"),
+            done: () => bpUsed > 0
+          },
+          {
+            title: "Deposit into Rim Hopper",
+            desc: "Return near the Starter Hopper on the Rim (<= 7.5m) and tap DUMP (F).",
+            hint: () => nearD <= 7.5
+              ? ("Hopper in range (" + nearD.toFixed(1) + "m) — tap DUMP!")
+              : ("Nearest receiver: " + (nearD < 99 ? nearD.toFixed(1) + "m" : "--") + " (need <= 7.5m)"),
+            done: () => state.tutDumped
+          },
+          {
+            title: "Collect First Trade Credits",
+            desc: "Your Extractor Pipe moves nuggets down glass pipes into the NW Trade Pod automatically.",
+            hint: () => "Transporting ore nuggets across the Rim...",
+            done: () => credVal > 0
+          },
+          {
+            title: "Place a Tekkit Block",
+            desc: "Select a Pipe or Machine from the bottom bar, aim at Rim ground (<= 18m), and tap PLACE (B).",
+            hint: () => (aim.hit && aim.dist <= 18.0) ? "Aim good — tap PLACE (B)" : "Aim down at Rim ground within 18m",
+            done: () => state.tutPlaced
+          },
+          {
+            title: "Open Command Deck",
+            desc: "Tap DECK (Tab) in the top right to view Space Elevator stages & the 24-node Tech Tree.",
+            hint: () => "Tap DECK at top right",
+            done: () => state.deckOpen
+          }
+        ];
+
+        const cur = STEPS[state.tutStep];
+        if (cur && cur.done()) {
+          state.tutStep++;
+          if (state.tutStep >= 6) {
+            state.tutStep = -1;
+            safeStorageSet("vc_tut_v1", "done");
+            banner.classList.add("hidden");
+            showToast("Tour complete — automate deep strata & build the Space Elevator!", 3600);
+            return;
+          }
+          showToast("Step " + state.tutStep + " complete!", 1600);
+        }
+
+        const active = STEPS[state.tutStep];
+        if (!active) return;
+        document.getElementById("tutStepNum").textContent = "STEP " + (state.tutStep + 1) + " / 6";
+        document.getElementById("tutTitle").textContent = active.title;
+        document.getElementById("tutDesc").textContent = active.desc;
+        document.getElementById("tutLiveHint").textContent = active.hint();
+        document.getElementById("tutProgFill").style.width = Math.round(((state.tutStep + 1) / 6) * 100) + "%";
+      }
+
       function updateHudAndDeck(now) {
         const mem = wasm.memory.buffer;
         const st = new Float32Array(mem, wasm.wasm_stats_ptr(), wasm.wasm_stats_len());
@@ -2336,12 +3065,12 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         const cTxt = document.getElementById("coopHeaderText");
         if (online) {
           dot.className = "status-dot dot-online";
-          cTxt.textContent = `Co-op (${Math.round(st[29])} online)`;
+          cTxt.textContent = `Co-op (${Math.round(st[29])})`;
           badge.textContent = "🌐 CO-OP WASM";
           badge.className = "badge-pill font-mono font-semibold text-success";
         } else {
           dot.className = state.ws && state.ws.readyState === WebSocket.CONNECTING ? "status-dot dot-conn" : "status-dot dot-solo";
-          cTxt.textContent = "Solo Megapit";
+          cTxt.textContent = "Solo";
           badge.textContent = "🦀 RUST WASM";
           badge.className = "badge-pill font-mono font-semibold text-success";
         }
@@ -2350,26 +3079,82 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         document.getElementById("hudCredits").textContent = credVal.toLocaleString();
         document.getElementById("hudCps").textContent = `+${Math.round(st[2]).toLocaleString()}/s`;
         document.getElementById("hudPower").textContent = `${Math.round(st[3])}/${Math.round(st[4])}W`;
+        const effPct = Math.max(0, Math.min(100, Math.round(((state.meta && state.meta.efficiency) ?? 1) * 100)));
+        const pBar = document.getElementById("hudPowerBar");
+        if (pBar) {
+          pBar.style.width = effPct + "%";
+          pBar.className = "hud-pbar-fill " + (effPct >= 95 ? "fill-ok" : (effPct >= 50 ? "fill-warn" : "fill-err"));
+        }
         document.getElementById("hudPit").textContent = `${(st[5] || 0).toFixed(1)}%`;
-        document.getElementById("hudStage").textContent = st[15] > 0.5 ? "Stage 6/6 ✨" : `Stage ${Math.round(st[12]) + 1}/6`;
-        document.getElementById("vpCargoPill").textContent = `🎒 ${Math.round(st[32])}/${Math.round(st[33])}`;
+        document.getElementById("hudStage").textContent = st[15] > 0.5 ? "ELEV 6/6" : `STAGE ${Math.round(st[12]) + 1}/6`;
+
+        const bpUsed = Math.round(st[32]);
+        const bpCap = Math.round(st[33]) || 120;
+        document.getElementById("vpCargoPill").textContent = `${bpUsed}/${bpCap}`;
 
         if (state.toastUntil && now > state.toastUntil) {
           document.getElementById("toastBanner").classList.add("hidden");
           state.toastUntil = 0;
         }
 
-        if (state.forceUiRefresh || now - state.lastMetaPoll >= 180) {
+        if (state.forceUiRefresh || now - state.lastMetaPoll >= 160) {
           state.lastMetaPoll = now;
           refreshMetadata();
+
           const aim = state.meta && state.meta.aim;
           const aimEl = document.getElementById("aimPill");
+          const hintEl = document.getElementById("aimHint");
+          const chEl = document.getElementById("crosshair");
+          const btnMine = document.getElementById("btnMine");
+          const btnDump = document.getElementById("btnDump");
+
+          const activeTool = Math.round(st[30]);
+          const tDef = state.catalog && state.catalog.tools[activeTool];
+          const tRange = tDef ? tDef.range : 5.5;
+          const inRange = !!(aim && aim.hit && aim.dist <= tRange);
+          const isBlock = !!(aim && aim.hit && aim.blockIdx >= 0);
+          const bName = isBlock && state.catalog.blocks[aim.blockIdx] ? state.catalog.blocks[aim.blockIdx].name : (aim ? aim.mat : "Sky");
+          const nearD = state.meta && state.meta.nearDepositDist !== undefined ? state.meta.nearDepositDist : 99;
+
           if (aim && aim.hit) {
-            const bName = aim.blockIdx >= 0 && state.catalog.blocks[aim.blockIdx] ? state.catalog.blocks[aim.blockIdx].name : aim.mat;
             aimEl.textContent = `${bName} • ${aim.dist.toFixed(1)}m`;
+            if (isBlock) {
+              chEl.className = "crosshair ret-block";
+              hintEl.textContent = aim.dist <= 18.0 ? "Factory block • DEL to dismantle" : "Block out of 18m build reach";
+            } else if (inRange) {
+              chEl.className = "crosshair ret-mine";
+              hintEl.textContent = "Hold MINE to extract";
+            } else {
+              chEl.className = "crosshair ret-idle";
+              hintEl.textContent = `Step closer (${tDef ? tDef.name : "Tool"}: ${tRange}m)`;
+            }
           } else {
-            aimEl.textContent = "Aim: Sky";
+            aimEl.textContent = "SKY";
+            chEl.className = "crosshair ret-idle";
+            hintEl.textContent = (bpUsed > 0 && nearD <= 7.5) ? "Hopper ready — tap DUMP (F)" : "Aim at pit strata or Rim";
           }
+
+          if (btnMine) btnMine.classList.toggle("act-ready", !!(aim && aim.hit && !isBlock && inRange));
+          if (btnDump) btnDump.classList.toggle("act-dump-ready", bpUsed > 0 && nearD <= 7.5);
+
+          // Check affordable tech unlock notification dot
+          const shipped = new Uint32Array(mem, wasm.wasm_shipped_ptr(), 24);
+          let anyTechReady = false;
+          if (state.catalog && state.catalog.tech) {
+            for (let i = 0; i < state.catalog.tech.length; i++) {
+              const node = state.catalog.tech[i];
+              if (isTechUnlocked(node.idx)) continue;
+              const haveReq = node.reqItem >= 0 ? (shipped[node.reqItem] || 0) : 0;
+              if (credVal >= node.cost && (node.reqItem < 0 || haveReq >= node.reqQty)) {
+                anyTechReady = true;
+                break;
+              }
+            }
+          }
+          const notifyDot = document.getElementById("deckNotifyDot");
+          if (notifyDot) notifyDot.classList.toggle("hidden", !anyTechReady);
+
+          updateTutorial(st, state.meta, credVal);
           renderHotbar();
           renderActiveTab();
           state.forceUiRefresh = false;
@@ -2488,14 +3273,21 @@ H4sIAAAAAAACA+S9D5gVR5UoXn+67+17+96Znv8DdwLVLdELm0kAYWYkEaiLkIzoS/T59vN9awRMSEIz
         syncWasmToWebGL();
         updateHudAndDeck(now);
 
-        // Measure viewportWrap bounding box directly so Safari never collapses canvas size
+        // Measure full-bleed viewportWrap bounding box directly so Safari never collapses canvas size
         const wrapRect = viewportWrap.getBoundingClientRect();
-        const cssW = Math.max(240, wrapRect.width || viewportWrap.clientWidth || 360);
-        const cssH = Math.max(180, wrapRect.height || viewportWrap.clientHeight || 280);
+        const cssW = Math.max(240, wrapRect.width || window.innerWidth || 360);
+        const cssH = Math.max(240, wrapRect.height || window.innerHeight || 640);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const scale = state.ultraGi ? 0.90 * dpr : 0.68 * dpr;
-        const targetW = Math.max(240, Math.floor(cssW * scale));
-        const targetH = Math.max(160, Math.floor(cssH * scale));
+        let targetW = Math.max(240, Math.floor(cssW * scale));
+        let targetH = Math.max(240, Math.floor(cssH * scale));
+        const maxPx = state.ultraGi ? 921600 : 320000;
+        const px = targetW * targetH;
+        if (px > maxPx) {
+          const shrink = Math.sqrt(maxPx / px);
+          targetW = Math.max(240, Math.floor(targetW * shrink));
+          targetH = Math.max(240, Math.floor(targetH * shrink));
+        }
         if (canvas.width !== targetW || canvas.height !== targetH) {
           canvas.width = targetW;
           canvas.height = targetH;
